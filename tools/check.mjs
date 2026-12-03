@@ -22,7 +22,7 @@ const ANIMALS = ['cow', 'dog', 'cat', 'duck', 'sheep', 'pig', 'lion', 'frog'];
 const FRUITS = ['apple', 'banana', 'orange', 'strawberry'];
 const FLAVOURS = ['strawberry', 'chocolate', 'vanilla', 'mint', 'blueberry'];
 const PTOPS = ['tomato', 'mushroom', 'pepper', 'olive', 'pineapple'];
-const images = new Set([...ANIMALS, ...FRUITS, ...FLAVOURS.map(f => `scoop_${f}`), ...PTOPS.map(p => `top_${p}`)]);
+const images = new Set(['tree', 'flowers', ...ANIMALS, ...FRUITS, ...FLAVOURS.map(f => `scoop_${f}`), ...PTOPS.map(p => `top_${p}`)]);
 for (const m of html.matchAll(/pic\('([a-z0-9_]+)'\)/g)) images.add(m[1]);
 for (const m of html.matchAll(/assets\/img\/([a-z0-9_]+)\.webp/g)) images.add(m[1]);
 for (const name of images) {
@@ -42,6 +42,8 @@ for (const c of COLOURS) {
 for (const a of ANIMALS) clips.push(`a_${a}`);
 clips.push('ice_pick', 'ice_scoop', 'ice_top', 'ice_eat', 'yum', 'scoop1', 'scoop2', 'scoop3', 't_cherry', 't_sprinkles', 't_cookie',
   'pz_sauce', 'pz_cheese', 'pz_top', 'pz_bake', 'pz_hot', 'pz_done', 'n6');
+clips.push('hs_walls', 'hs_roof', 'hs_door', 'hs_win', 'hs_chim', 'hs_garden', 'hs_done', 'w_square', 'w_circle', 'w_star',
+  'gd_tree', 'gd_flowers', 'gd_dog', 'gd_cat');
 for (const f of FLAVOURS) clips.push(`fl_${f}`);
 for (const p of PTOPS) clips.push(`p_${p}`);
 for (let i = 1; i <= 5; i++) clips.push(`n${i}`);

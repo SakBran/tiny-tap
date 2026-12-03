@@ -35,6 +35,10 @@ def lines():
         "ice_eat": "Time to eat!", "yum": "Yummy!",
         "scoop1": "One scoop!", "scoop2": "Two scoops!", "scoop3": "Three scoops!",
         "t_cherry": "A cherry!", "t_sprinkles": "Sprinkles!", "t_cookie": "A cookie!",
+        "hs_walls": "Pick the walls!", "hs_roof": "Now the roof!", "hs_door": "Add a door!", "hs_win": "Add the windows!",
+        "hs_chim": "Put on the chimney!", "hs_garden": "Decorate the garden!", "hs_done": "What a lovely house!",
+        "w_square": "Square windows!", "w_circle": "Round windows!", "w_star": "Star windows!",
+        "gd_tree": "A tree!", "gd_flowers": "Flowers!", "gd_dog": "A dog!", "gd_cat": "A cat!",
         "pz_sauce": "Put on the sauce!", "pz_cheese": "Now the cheese!", "pz_top": "Add your toppings!",
         "pz_bake": "Into the oven!", "pz_hot": "Hot pizza! Let's eat!", "pz_done": "All gone! Yummy!", "n6": "Six!",
     })

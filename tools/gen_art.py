@@ -36,6 +36,8 @@ SUBJECTS = {
     "banana":     (f"a single bright yellow banana, {FACE}", "magenta"),
     "orange":     (f"a single round orange fruit with one green leaf on top, {FACE}", "magenta"),
     "strawberry": (f"a single plump red strawberry with green leaves on top, {FACE}", "blue"),
+    "tree":    ("a cute round leafy green cartoon tree with a short brown trunk, no face, whole tree visible, front view", "magenta"),
+    "flowers": ("a small cheerful clump of cartoon flowers, red, yellow and purple blooms with green leaves, no face, whole plant visible, front view", "blue"),
     "basket": ("an empty woven wicker basket seen from the front, wide open top, light brown, no handle, whole basket visible", "magenta"),
 }
 OBJ = "3D animated cartoon food render in the style of a modern family animation film, "

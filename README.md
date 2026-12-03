@@ -1,6 +1,6 @@
 # Tiny Tap – Toddler Games
 
-Six gentle tap games for children aged 2–3, hosted by Webby the little spider hero.
+Seven gentle tap games for children aged 2–3, hosted by Webby the little spider hero.
 Static files only: `index.html`, pictures in `assets/img/` and voice clips in
 `assets/audio/`. No server, no build, no dependencies, no ads, no tracking.
 
@@ -20,6 +20,7 @@ Everything was made on a local PC:
 | Count | Taps fruit into a basket while counting 1–5 | One-to-one counting, numerals |
 | Ice cream | Picks a cone, stacks up to 3 scoops, adds toppings, feeds Webby | Flavour and colour words, counting to 3, sequencing |
 | Pizza | Sauce, cheese, toppings where tapped, bakes it, eats 6 slices | Food words, cause and effect, aiming, counting to 6 |
+| House | Picks walls, roof, door, windows and chimney one by one, then decorates the garden | Colours and shapes, parts of a house, sequencing |
 
 There is no score, timer or way to lose. A wrong tap only wobbles; after two misses the
 right answer glows.

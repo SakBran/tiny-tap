@@ -49,7 +49,7 @@ svg{display:block;width:100%;height:auto;pointer-events:none}
 /* ---------- home ---------- */
 #home{align-items:center;justify-content:center;gap:3vmin}
 .top{display:flex;flex-direction:column;align-items:center;gap:1.5vmin}
-#mascot{position:relative;width:min(30vw,14vh);width:min(30vw,14dvh);animation:bob 2.6s ease-in-out infinite}
+#mascot{position:relative;width:min(32vw,17vh);width:min(32vw,17dvh);animation:bob 2.6s ease-in-out infinite}
 #mascot .pic{position:relative}
 #mascot.wave .pic{animation:wave .9s ease-in-out}
 @keyframes swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
@@ -61,23 +61,23 @@ h1{font-size:clamp(2.2rem,11vmin,5rem);line-height:1;letter-spacing:.02em;
 h1 span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
 h1 span:nth-child(2n){animation-delay:-.6s}
 h1 span:nth-child(3n){animation-delay:-1.2s}
-.cards{display:grid;grid-template-columns:repeat(2,auto);gap:3vmin}
-.card{width:min(40vw,18.5vh);width:min(40vw,18.5dvh);
+.cards{display:grid;grid-template-columns:repeat(3,auto);gap:3vmin;justify-content:center}
+.card{width:min(29vw,17vh);width:min(29vw,17dvh);
   border-radius:clamp(18px,6vmin,40px);background:var(--bg);border:5px solid #fff;
   box-shadow:0 8px 0 var(--sh),0 16px 24px #0003;
   display:flex;flex-direction:column;align-items:center;padding:8px 0 6px;transition:transform .08s,box-shadow .08s}
 .card.down{transform:translateY(6px);box-shadow:0 2px 0 var(--sh),0 6px 10px #0003}
 .card i{font-style:normal;display:block;width:84%;aspect-ratio:1;animation:bob 3s ease-in-out infinite}
 .card:nth-child(2) i{animation-delay:-.8s}.card:nth-child(3) i{animation-delay:-1.6s}.card:nth-child(4) i{animation-delay:-2.3s}
-.card b{font-size:clamp(.8rem,4vmin,1.6rem);white-space:nowrap;color:#fff;text-shadow:0 2px 0 #0003}
+.card b{font-size:clamp(.7rem,3.3vmin,1.4rem);white-space:nowrap;color:#fff;text-shadow:0 2px 0 #0003}
 #mute{position:absolute;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));
   width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 4px 0 #0002;padding:11px}
 #mute .off{display:none}#mute.muted .off{display:block}#mute.muted .on{display:none}
 @media (orientation:landscape){
   .top{flex-direction:row;gap:4vmin}
   #mascot{width:min(16vw,26vh);width:min(16vw,26dvh)}
-  .cards{grid-template-columns:repeat(6,auto)}
-  .card{width:min(14.4vw,50vh);width:min(14.4vw,50dvh)}
+  .cards{grid-template-columns:repeat(7,auto);gap:2vmin}
+  .card{width:min(12.6vw,50vh);width:min(12.6vw,50dvh)}
 }
 @keyframes bob{50%{transform:translateY(-4%)}}
 
@@ -157,7 +157,7 @@ h1 span:nth-child(3n){animation-delay:-1.2s}
 @keyframes cheer{50%{transform:scale(1.25) rotate(-6deg)}}
 
 /* ---------- makers: ice cream, pizza ---------- */
-.g-icecream,.g-pizza{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+.g-icecream,.g-pizza,.g-house{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
 .tray{display:grid;grid-template-columns:repeat(3,auto);gap:10px;justify-content:center;align-content:center;min-height:min(26vw,13vh);min-height:min(26vw,13dvh)}
 .chip{width:min(26vw,13vh);width:min(26vw,13dvh);aspect-ratio:1;border-radius:26%;background:#fff;
   box-shadow:0 6px 0 #0002,0 10px 14px #0002;display:grid;place-items:center;animation:popin .35s backwards}
@@ -203,12 +203,28 @@ h1 span:nth-child(3n){animation-delay:-1.2s}
 @keyframes plop{0%{transform:translateY(-260%) scale(.9)}60%{transform:translateY(0) scale(1.12,.84)}80%{transform:scale(.96,1.05)}}
 @keyframes hot{to{filter:brightness(1.18) drop-shadow(0 0 3vmin #ff9f1c)}}
 @media (orientation:landscape){
-  .g-icecream,.g-pizza{flex-direction:row}
+  .g-icecream,.g-pizza,.g-house{flex-direction:row}
   .chip{width:min(11vw,26vh);width:min(11vw,26dvh)}
   .chip.big{width:min(20vw,48vh);width:min(20vw,48dvh)}
   .build{width:min(24vw,50vh);width:min(24vw,50dvh)}
   .pie{width:min(40vw,74vh);width:min(40vw,74dvh)}
 }
+
+/* ---------- house ---------- */
+.lot{position:relative;width:min(88vw,50vh);width:min(88vw,50dvh);aspect-ratio:200/205}
+.house{position:absolute;inset:0;overflow:visible}
+.house g{transform-box:fill-box}
+.house g.in{animation:plop .5s}
+.smoke circle{fill:#fff;opacity:.85;animation:puff 2.4s ease-in-out infinite}
+.smoke circle:nth-child(2){animation-delay:-.8s}.smoke circle:nth-child(3){animation-delay:-1.6s}
+.gd{position:absolute;animation:popin .4s}
+.gd-tree{left:-7%;bottom:5%;width:38%}
+.gd-flowers{right:-3%;bottom:3%;width:27%}
+.gd-dog{left:15%;bottom:0;width:23%}
+.gd-cat{right:20%;bottom:1%;width:19%}
+.gd-hero{left:39%;bottom:3%;width:22%}
+@keyframes puff{0%,100%{opacity:.25}50%{opacity:.9}}
+@media (orientation:landscape){.lot{width:min(40vw,76vh);width:min(40vw,76dvh)}}
 
 /* ---------- hero ---------- */
 .sidekick{position:absolute;left:2%;bottom:2%;width:min(26vw,20vh);width:min(26vw,20dvh);z-index:3;pointer-events:none;animation:bob 2.4s ease-in-out infinite}
@@ -900,6 +916,79 @@ GAMES.pizza = {
       });
       prompt('Put on the sauce!', 'pz_sauce');
       setTray(chip('sauce', pic('sauce_jar'), 'Sauce', 'big'));
+    };
+    round();
+  }
+};
+
+/* ---------- build a house, one part at a time ---------- */
+const hx = n => COLOURS.find(c => c.name === n).hex;
+const GLASS = 'fill="#bfe8ff" stroke="#fff" stroke-width="4"';
+const PART = {
+  walls: c => `<rect x="40" y="92" width="120" height="88" rx="4" fill="${c}"/><path d="M40 114H160M40 136H160M40 158H160M70 92V114M130 92V114M100 114V136M70 136V158M130 136V158M100 158V180" stroke="#0002" stroke-width="2"/>`,
+  roof: c => `<path d="M24 96 L100 30 L176 96Z" fill="${c}" stroke="${c}" stroke-width="10" stroke-linejoin="round"/><path d="M52 78H148M76 58H124" stroke="#0002" stroke-width="3" stroke-linecap="round"/>`,
+  door: c => `<path d="M86 180V140a14 14 0 0 1 28 0V180Z" fill="${c}" stroke="#0003" stroke-width="2"/><circle cx="108" cy="158" r="2.6" fill="#fff"/>`,
+  win: (s, xs = [62, 138]) => xs.map(x => ({
+    square: `<rect x="${x - 12}" y="110" width="24" height="24" rx="3" ${GLASS}/><path d="M${x} 110V134M${x - 12} 122H${x + 12}" stroke="#fff" stroke-width="2.5"/>`,
+    circle: `<circle cx="${x}" cy="122" r="13" ${GLASS}/><path d="M${x} 109V135M${x - 13} 122H${x + 13}" stroke="#fff" stroke-width="2.5"/>`,
+    star: `<polygon points="${Array.from({ length: 10 }, (_, i) => { const r = i % 2 ? 7 : 16, a = -Math.PI / 2 + i * Math.PI / 5; return `${(x + r * Math.cos(a)).toFixed(1)},${(123 + r * Math.sin(a)).toFixed(1)}`; }).join(' ')}" ${GLASS} stroke-linejoin="round"/>`
+  }[s])).join(''),
+  chim: c => `<rect x="128" y="36" width="20" height="40" rx="2" fill="${c}"/><rect x="125" y="32" width="26" height="8" rx="3" fill="#0004"/><g class="smoke"><circle cx="138" cy="22" r="6"/><circle cx="146" cy="9" r="8"/><circle cx="136" cy="-6" r="10"/></g>`
+};
+const HOUSE_STEPS = [
+  { key: 'walls', text: 'Pick the walls!', clip: 'hs_walls', opts: ['yellow', 'pink', 'blue'], vb: '32 84 136 104' },
+  { key: 'roof', text: 'Now the roof!', clip: 'hs_roof', opts: ['red', 'purple', 'green'], vb: '14 20 172 86' },
+  { key: 'door', text: 'Add a door!', clip: 'hs_door', opts: ['orange', 'blue', 'red'], vb: '72 120 56 64' },
+  { key: 'win', text: 'Add the windows!', clip: 'hs_win', opts: ['square', 'circle', 'star'], vb: '42 102 40 40' },
+  { key: 'chim', text: 'Put on the chimney!', clip: 'hs_chim', opts: ['red', 'orange', 'purple'], vb: '108 -20 60 100' }
+];
+const WIN_SAY = { square: 'Square windows!', circle: 'Round windows!', star: 'Star windows!' };
+const GARDEN = { tree: 'A tree!', flowers: 'Flowers!', dog: 'A dog!', cat: 'A cat!' };
+const partOf = (st, o, xs) => (st.key === 'win' ? PART.win(o, xs) : PART[st.key](hx(o)));
+
+GAMES.house = {
+  label: 'House', bg: '#12b5a6', sh: '#0b8377',
+  icon: `<g transform="translate(2 8) scale(.48)">${PART.chim(hx('red'))}${PART.walls(hx('yellow'))}${PART.roof(hx('red'))}${PART.door(hx('blue'))}${PART.win('square')}</g>`,
+  start() {
+    preload(['hs_roof', 'hs_door', 'hs_win', 'hs_chim', 'hs_garden', 'hs_done']);
+    const round = () => {
+      let i = 0, finished = false;
+      stage.innerHTML = `<div class="lot"><svg class="house" viewBox="0 -20 200 205" aria-hidden="true"><ellipse cx="100" cy="182" rx="94" ry="7" fill="#0002"/>${
+        ['chim', 'walls', 'roof', 'door', 'win'].map(k => `<g data-p="${k}"></g>`).join('')}</svg></div><div class="tray"></div>`;
+      const lot = stage.querySelector('.lot'), tray = stage.querySelector('.tray');
+      const setTray = html => { tray.innerHTML = html; tray.querySelectorAll('.chip').forEach(c => tap(c, () => choose(c))); };
+      const place = (id, img) => { const e = document.createElement('div'); e.className = `gd gd-${id}`; e.innerHTML = pic(img); lot.appendChild(e); };
+      const ask = () => {
+        const st = HOUSE_STEPS[i];
+        prompt(st.text, st.clip);
+        setTray(st.opts.map(o => chip(o, `<svg viewBox="${st.vb}" style="width:80%">${partOf(st, o, [62])}</svg>`, o)).join(''));
+      };
+      const garden = () => {
+        prompt('Decorate the garden!', 'hs_garden');
+        setTray(Object.keys(GARDEN).map(k => chip(k, pic(k), k)).join('') + chip('done', pic('hero'), 'Finished', 'go'));
+      };
+      const choose = c => {
+        const id = c.dataset.id;
+        if (finished) return;
+        if (i < HOUSE_STEPS.length) {
+          const st = HOUSE_STEPS[i], g = lot.querySelector(`[data-p=${st.key}]`);
+          g.innerHTML = partOf(st, id); again(g, 'in');
+          sfx.boing(); tray.innerHTML = '';
+          if (st.key === 'win') prompt(WIN_SAY[id], `w_${id}`); else prompt(`${cap1(id)}!`, `c_${id}`);
+          i++;
+          later(() => (i < HOUSE_STEPS.length ? ask() : garden()), 1300);
+        } else if (id === 'done') {
+          finished = true; tray.innerHTML = '';
+          place('hero', 'hero');
+          prompt('What a lovely house!', 'hs_done'); cheer();
+          later(round, 4200);
+        } else {
+          c.classList.add('used'); sfx.pop();
+          place(id, id);
+          prompt(GARDEN[id], `gd_${id}`);
+        }
+      };
+      ask();
     };
     round();
   }
