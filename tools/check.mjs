@@ -1,0 +1,54 @@
+// CI check for Tiny Tap: the page script parses and every picture and voice clip it needs exists.
+// Run: node tools/check.mjs
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const html = readFileSync(join(root, 'index.html'), 'utf8');
+const problems = [];
+
+// 1. inline script must parse
+const script = html.match(/<script>([\s\S]*?)<\/script>/);
+if (!script) problems.push('no inline <script> found in index.html');
+else {
+  try { new vm.Script(script[1], { filename: 'index.html <script>' }); }
+  catch (e) { problems.push(`script syntax error: ${e.message}`); }
+}
+
+// 2. pictures (same lists as the game; keep in sync with ANIMALS / FRUITS in index.html)
+const ANIMALS = ['cow', 'dog', 'cat', 'duck', 'sheep', 'pig', 'lion', 'frog'];
+const FRUITS = ['apple', 'banana', 'orange', 'strawberry'];
+const images = new Set([...ANIMALS, ...FRUITS]);
+for (const m of html.matchAll(/pic\('([a-z0-9_]+)'\)/g)) images.add(m[1]);
+for (const m of html.matchAll(/assets\/img\/([a-z0-9_]+)\.webp/g)) images.add(m[1]);
+for (const name of images) {
+  if (!existsSync(join(root, 'assets', 'img', `${name}.webp`))) problems.push(`missing picture: assets/img/${name}.webp`);
+}
+for (const a of ANIMALS) if (!html.includes(`name: '${a[0].toUpperCase()}${a.slice(1)}'`)) problems.push(`animal list out of sync: ${a}`);
+for (const f of FRUITS) if (!html.includes(`one: '${f}'`)) problems.push(`fruit list out of sync: ${f}`);
+
+// 3. voice clips (same id rules as tools/gen_voice.py)
+const COLOURS = ['red', 'blue', 'yellow', 'green', 'orange', 'purple', 'pink'];
+const SHAPES = ['circle', 'square', 'triangle', 'star', 'heart'];
+const clips = ['hello', 'pop', 'tap_animal', 'try', 'cheer1', 'cheer2', 'cheer3', 'cheer4', 'cheer5'];
+for (const c of COLOURS) {
+  clips.push(`c_${c}`);
+  for (const s of SHAPES) clips.push(`find_${c}_${s}`, `yes_${c}_${s}`);
+}
+for (const a of ANIMALS) clips.push(`a_${a}`);
+for (let i = 1; i <= 5; i++) clips.push(`n${i}`);
+for (const f of FRUITS) {
+  clips.push(`count_${f}`);
+  for (let i = 1; i <= 5; i++) clips.push(`total_${i}_${f}`);
+}
+for (const id of clips) {
+  if (!existsSync(join(root, 'assets', 'audio', `${id}.mp3`))) problems.push(`missing voice clip: assets/audio/${id}.mp3`);
+}
+
+if (problems.length) {
+  console.error(`FAILED: ${problems.length} problem(s)\n- ${problems.join('\n- ')}`);
+  process.exit(1);
+}
+console.log(`OK: script parses, ${images.size} pictures and ${clips.length} voice clips present`);
