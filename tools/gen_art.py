@@ -38,6 +38,31 @@ SUBJECTS = {
     "strawberry": (f"a single plump red strawberry with green leaves on top, {FACE}", "blue"),
     "basket": ("an empty woven wicker basket seen from the front, wide open top, light brown, no handle, whole basket visible", "magenta"),
 }
+OBJ = "3D animated cartoon food render in the style of a modern family animation film, "
+TOP = "seen straight from above, top-down view, whole thing visible"
+SCOOP = "one single perfectly round ball scoop of {} ice cream, just the scoop alone, nothing else, front view"
+OBJECTS = {
+    "cone":   ("one empty golden waffle ice cream cone, pointed bottom, wide open top, no ice cream, front view, whole cone visible", "magenta"),
+    "cup":    ("one empty paper ice cream cup with cheerful yellow and white stripes, no ice cream, front view, whole cup visible", "magenta"),
+    "scoop_strawberry": (SCOOP.format("pink strawberry"), "blue"),
+    "scoop_chocolate":  (SCOOP.format("dark brown chocolate"), "magenta"),
+    "scoop_vanilla":    (SCOOP.format("creamy pale yellow vanilla"), "magenta"),
+    "scoop_mint":       (SCOOP.format("light green mint with tiny chocolate chips"), "magenta"),
+    "scoop_blueberry":  (SCOOP.format("bright blue blueberry"), "magenta"),
+    "cherry": ("one shiny red cherry with a curved green stem, front view", "blue"),
+    "cookie": ("one round chocolate chip cookie, front view", "magenta"),
+    "icecream_icon": ("one waffle ice cream cone with three round scoops stacked, pink, brown and green, a red cherry on top, front view, whole cone visible", "blue"),
+    "dough":  (f"one round flat raw pizza dough base with a puffy pale crust rim, plain, no sauce, no toppings, {TOP}", "blue"),
+    "top_tomato":    (f"one single round slice of red tomato, {TOP}", "blue"),
+    "top_mushroom":  (f"one single slice of white mushroom, {TOP}", "magenta"),
+    "top_pepper":    (f"one single ring slice of green bell pepper, {TOP}", "magenta"),
+    "top_olive":     (f"one single round slice of black olive with a hole in the middle, {TOP}", "magenta"),
+    "top_pineapple": (f"one single chunk of yellow pineapple, {TOP}", "magenta"),
+    "sauce_jar":  ("one glass jar full of red tomato sauce with a wooden spoon in it, front view", "blue"),
+    "cheese":     ("one wedge of yellow cheese with holes next to a small pile of grated cheese, front view", "magenta"),
+    "oven":       ("one cute round brick pizza oven with a big dark arched opening in the front and a warm orange fire glowing inside, small chimney on top, front view, whole oven visible", "blue"),
+    "pizza_icon": (f"one whole round baked pizza with melted cheese, tomato slices, mushrooms and green pepper, {TOP}", "blue"),
+}
 SCENES = {
     "bg": ("3D animated cartoon background scene in the style of a modern family animation film, a huge clear bright blue sky "
            "with a few fluffy white clouds filling the top three quarters of the picture, far away along the bottom a cheerful "
@@ -63,6 +88,9 @@ def t2i(names, seeds):
     for n in names:
         if n in SCENES:
             p, w, h = SCENES[n]
+        elif n in OBJECTS:
+            subj, bg = OBJECTS[n]
+            p, w, h = OBJ + subj + END.format(bg=bg), 1024, 1024
         else:
             subj, bg = SUBJECTS[n]
             p, w, h = LOOK + subj + END.format(bg=bg), 1024, 1024
@@ -100,7 +128,7 @@ if __name__ == "__main__":
     RAW.mkdir(parents=True, exist_ok=True)
     mode = sys.argv[1]
     if mode == "t2i":
-        names = sys.argv[2].split(",") if len(sys.argv) > 2 and sys.argv[2] != "all" else list(SUBJECTS) + list(SCENES)
+        names = {"all": list(SUBJECTS) + list(SCENES), "food": list(OBJECTS)}.get(sys.argv[2], sys.argv[2].split(","))
         seeds = [int(s) for s in sys.argv[3].split(",")] if len(sys.argv) > 3 else [11, 23]
         t2i(names, seeds)
     else:

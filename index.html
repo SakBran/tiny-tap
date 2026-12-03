@@ -49,7 +49,7 @@ svg{display:block;width:100%;height:auto;pointer-events:none}
 /* ---------- home ---------- */
 #home{align-items:center;justify-content:center;gap:3vmin}
 .top{display:flex;flex-direction:column;align-items:center;gap:1.5vmin}
-#mascot{position:relative;width:min(34vw,19vh);width:min(34vw,19dvh);animation:bob 2.6s ease-in-out infinite}
+#mascot{position:relative;width:min(30vw,14vh);width:min(30vw,14dvh);animation:bob 2.6s ease-in-out infinite}
 #mascot .pic{position:relative}
 #mascot.wave .pic{animation:wave .9s ease-in-out}
 @keyframes swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
@@ -61,23 +61,23 @@ h1{font-size:clamp(2.2rem,11vmin,5rem);line-height:1;letter-spacing:.02em;
 h1 span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
 h1 span:nth-child(2n){animation-delay:-.6s}
 h1 span:nth-child(3n){animation-delay:-1.2s}
-.cards{display:grid;grid-template-columns:repeat(2,auto);gap:4vmin}
-.card{width:min(42vw,30vh);width:min(42vw,30dvh);
+.cards{display:grid;grid-template-columns:repeat(2,auto);gap:3vmin}
+.card{width:min(40vw,18.5vh);width:min(40vw,18.5dvh);
   border-radius:clamp(18px,6vmin,40px);background:var(--bg);border:5px solid #fff;
   box-shadow:0 8px 0 var(--sh),0 16px 24px #0003;
   display:flex;flex-direction:column;align-items:center;padding:8px 0 6px;transition:transform .08s,box-shadow .08s}
 .card.down{transform:translateY(6px);box-shadow:0 2px 0 var(--sh),0 6px 10px #0003}
 .card i{font-style:normal;display:block;width:84%;aspect-ratio:1;animation:bob 3s ease-in-out infinite}
 .card:nth-child(2) i{animation-delay:-.8s}.card:nth-child(3) i{animation-delay:-1.6s}.card:nth-child(4) i{animation-delay:-2.3s}
-.card b{font-size:clamp(1rem,4.8vmin,1.8rem);color:#fff;text-shadow:0 2px 0 #0003}
+.card b{font-size:clamp(.8rem,4vmin,1.6rem);white-space:nowrap;color:#fff;text-shadow:0 2px 0 #0003}
 #mute{position:absolute;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));
   width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 4px 0 #0002;padding:11px}
 #mute .off{display:none}#mute.muted .off{display:block}#mute.muted .on{display:none}
 @media (orientation:landscape){
   .top{flex-direction:row;gap:4vmin}
   #mascot{width:min(16vw,26vh);width:min(16vw,26dvh)}
-  .cards{grid-template-columns:repeat(4,auto)}
-  .card{width:min(21vw,50vh);width:min(21vw,50dvh)}
+  .cards{grid-template-columns:repeat(6,auto)}
+  .card{width:min(14.4vw,50vh);width:min(14.4vw,50dvh)}
 }
 @keyframes bob{50%{transform:translateY(-4%)}}
 
@@ -155,6 +155,60 @@ h1 span:nth-child(3n){animation-delay:-1.2s}
   .basket{width:min(26vw,46vh);width:min(26vw,46dvh)}
 }
 @keyframes cheer{50%{transform:scale(1.25) rotate(-6deg)}}
+
+/* ---------- makers: ice cream, pizza ---------- */
+.g-icecream,.g-pizza{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+.tray{display:grid;grid-template-columns:repeat(3,auto);gap:10px;justify-content:center;align-content:center;min-height:min(26vw,13vh);min-height:min(26vw,13dvh)}
+.chip{width:min(26vw,13vh);width:min(26vw,13dvh);aspect-ratio:1;border-radius:26%;background:#fff;
+  box-shadow:0 6px 0 #0002,0 10px 14px #0002;display:grid;place-items:center;animation:popin .35s backwards}
+.chip .pic{width:78%;aspect-ratio:1;object-fit:contain;filter:none}
+.chip svg{width:56%}
+.chip.sel{box-shadow:0 0 0 6px #ffd23f,0 6px 0 #0002}
+.chip.used{opacity:.3;pointer-events:none}
+.chip.hide{visibility:hidden}
+.chip.go{background:#4ccb6a}
+.chip.big{width:min(44vw,22vh);width:min(44vw,22dvh);animation:popin .35s backwards,hint 1.2s ease-in-out .4s infinite}
+.dots{width:70%;aspect-ratio:1;border-radius:50%;background:
+  radial-gradient(circle at 20% 30%,#ef4b4b 0 9%,transparent 10%),radial-gradient(circle at 60% 18%,#3d8bff 0 9%,transparent 10%),
+  radial-gradient(circle at 82% 48%,#ffcb1f 0 9%,transparent 10%),radial-gradient(circle at 38% 62%,#4ccb6a 0 9%,transparent 10%),
+  radial-gradient(circle at 68% 80%,#ff7eb6 0 9%,transparent 10%),radial-gradient(circle at 22% 84%,#9b5de5 0 9%,transparent 10%),
+  radial-gradient(circle at 50% 40%,#ff9f1c 0 9%,transparent 10%)}
+.build{position:relative;width:min(60vw,44vh);width:min(60vw,44dvh);aspect-ratio:2/3}
+.piece{position:absolute;left:29%;width:42%;animation:plop .45s}
+.piece.vessel{left:0;width:100%;bottom:0;height:44%;display:flex;justify-content:center;animation:popin .4s}
+.piece.vessel .pic{height:100%;width:auto}
+.piece.small{left:38%;width:24%}
+.piece.sprk{aspect-ratio:1}
+.piece.sprk i{position:absolute;width:9%;height:5%;border-radius:9px}
+.eater{position:absolute;right:92%;bottom:0;width:42%;animation:popin .4s,bob 1.2s ease-in-out .4s infinite}
+.pie{position:relative;z-index:6;width:min(84vw,46vh);width:min(84vw,46dvh);aspect-ratio:1;--eaten:0;
+  transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .3s;
+  -webkit-mask:conic-gradient(transparent calc(var(--eaten)*60deg),#000 0);mask:conic-gradient(transparent calc(var(--eaten)*60deg),#000 0)}
+.layers{position:absolute;inset:0;transition:filter .4s}
+.layers .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:none}
+.lay{position:absolute;inset:11%;border-radius:50%;clip-path:circle(0 at 50% 50%);transition:clip-path .9s ease-out}
+.lay.sauce{background:radial-gradient(circle,#e23a25 0 60%,#c42a18 100%);box-shadow:inset 0 0 0 .6vmin #b52414}
+.lay.cheese{inset:14%;background:
+  radial-gradient(circle at 28% 30%,#fff3b8 0 7%,transparent 8%),radial-gradient(circle at 66% 24%,#fff3b8 0 6%,transparent 7%),
+  radial-gradient(circle at 74% 62%,#fff3b8 0 8%,transparent 9%),radial-gradient(circle at 36% 72%,#fff3b8 0 7%,transparent 8%),
+  radial-gradient(circle at 50% 48%,#fff3b8 0 6%,transparent 7%),radial-gradient(circle,#ffd85e 0 70%,#f7c23c 100%)}
+.lay.on{clip-path:circle(75% at 50% 50%)}
+.pie.baked .layers{filter:sepia(.35) saturate(1.35) brightness(.94)}
+.ptop{position:absolute;width:17%;margin:-8.5% 0 0 -8.5%;animation:plop .4s;pointer-events:none}
+.ptop .pic{filter:drop-shadow(0 2px 2px #0005)}
+.ovenbox{position:absolute;left:50%;top:50%;z-index:5;width:min(86vw,56vh);width:min(86vw,56dvh);
+  transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;transition:opacity .3s,transform .4s}
+.ovenbox.on{opacity:1;transform:translate(-50%,-50%)}
+.ovenbox.hot .pic{animation:hot .45s ease-in-out infinite alternate}
+@keyframes plop{0%{transform:translateY(-260%) scale(.9)}60%{transform:translateY(0) scale(1.12,.84)}80%{transform:scale(.96,1.05)}}
+@keyframes hot{to{filter:brightness(1.18) drop-shadow(0 0 3vmin #ff9f1c)}}
+@media (orientation:landscape){
+  .g-icecream,.g-pizza{flex-direction:row}
+  .chip{width:min(11vw,26vh);width:min(11vw,26dvh)}
+  .chip.big{width:min(20vw,48vh);width:min(20vw,48dvh)}
+  .build{width:min(24vw,50vh);width:min(24vw,50dvh)}
+  .pie{width:min(40vw,74vh);width:min(40vw,74dvh)}
+}
 
 /* ---------- hero ---------- */
 .sidekick{position:absolute;left:2%;bottom:2%;width:min(26vw,20vh);width:min(26vw,20dvh);z-index:3;pointer-events:none;animation:bob 2.4s ease-in-out infinite}
@@ -697,6 +751,157 @@ const GAMES = {
       };
       round();
     }
+  }
+};
+
+/* ================= maker games (age 3) ================= */
+const chip = (id, inner, label, cls = '') => `<button class="chip ${cls}" data-id="${id}" aria-label="${label}">${inner}</button>`;
+const again = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+const mid = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const cap1 = w => `${w[0].toUpperCase()}${w.slice(1)}`;
+const ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg>`;
+const FLAVOURS = ['strawberry', 'chocolate', 'vanilla', 'mint', 'blueberry'];
+const PTOPS = ['tomato', 'mushroom', 'pepper', 'olive', 'pineapple'];
+
+GAMES.icecream = {
+  label: 'Ice cream', bg: '#ff7eb6', sh: '#d4548c',
+  icon: `<image href="assets/img/icecream_icon.webp" x="6" y="2" width="88" height="96"/>`,
+  start() {
+    preload(FLAVOURS.map(f => `fl_${f}`).concat(['scoop1', 'scoop2', 'scoop3', 'yum']));
+    const round = () => {
+      let scoops = 0, eating = false, counter = 0;
+      stage.innerHTML = '<div class="build"></div><div class="tray"></div>';
+      const build = stage.querySelector('.build'), tray = stage.querySelector('.tray');
+      const add = (inner, cls, bottom) => {
+        const e = document.createElement('div');
+        e.className = `piece ${cls}`; e.style.bottom = `${bottom}%`; e.style.zIndex = 2 + build.children.length;
+        e.innerHTML = inner; build.appendChild(e);
+        return e;
+      };
+      const topOfStack = () => 36 + (scoops - 1) * 14 + 21;          // where a topping sits, % from the bottom
+      const setTray = html => { tray.innerHTML = html; tray.querySelectorAll('.chip').forEach(c => tap(c, () => choose(c))); };
+      const toppings = () => {
+        prompt('Put something on top!', 'ice_top');
+        setTray(chip('cherry', pic('cherry'), 'Cherry') + chip('sprinkles', '<i class="dots"></i>', 'Sprinkles') +
+                chip('cookie', pic('cookie'), 'Cookie') + chip('eat', pic('hero'), 'Eat it', 'go'));
+      };
+      const eat = () => {
+        eating = true; tray.innerHTML = '';
+        const w = document.createElement('div'); w.className = 'eater'; w.innerHTML = pic('hero'); build.appendChild(w);
+        prompt('Time to eat!', 'ice_eat');
+        const bites = [...build.querySelectorAll('.piece:not(.vessel)')].reverse();
+        bites.forEach((b, i) => later(() => { burst(...mid(b), '#fff'); sfx.pop(); b.remove(); }, 900 + i * 420));
+        later(() => { prompt('Yummy!', 'yum'); cheer(); later(round, 2800); }, 1100 + bites.length * 420);
+      };
+      const choose = c => {
+        const id = c.dataset.id;
+        if (eating) return;
+        if (id === 'cone' || id === 'cup') {
+          add(pic(id), 'vessel', 0); sfx.boing();
+          prompt('Add some ice cream!', 'ice_scoop');
+          setTray(FLAVOURS.map(f => chip(f, pic(`scoop_${f}`), f)).join('') + chip('next', ARROW, 'Next', 'go hide'));
+        } else if (FLAVOURS.includes(id)) {
+          if (scoops >= 3) return;
+          add(pic(`scoop_${id}`), '', 36 + scoops * 14); scoops++;
+          sfx.pop(); prompt(`${cap1(id)}!`, `fl_${id}`);
+          tray.querySelector('[data-id=next]').classList.remove('hide');
+          clearTimeout(counter); timers.delete(counter);
+          const n = scoops;
+          counter = later(() => { voice(`scoop${n}`, `${n} scoop${n > 1 ? 's' : ''}!`); if (n === 3) later(toppings, 1300); }, 900);
+        } else if (id === 'next') {
+          clearTimeout(counter); timers.delete(counter); toppings();
+        } else if (id === 'eat') {
+          eat();
+        } else {
+          c.classList.add('used'); sfx.tap();
+          if (id === 'sprinkles') {
+            const e = add('', 'sprk', 36 + (scoops - 1) * 14);
+            e.innerHTML = Array.from({ length: 14 }, () =>
+              `<i style="left:${18 + Math.random() * 60}%;top:${8 + Math.random() * 40}%;background:${pick(COLOURS).hex};transform:rotate(${Math.random() * 180}deg)"></i>`).join('');
+          } else add(pic(id), 'small', topOfStack());
+          prompt({ cherry: 'A cherry!', sprinkles: 'Sprinkles!', cookie: 'A cookie!' }[id], `t_${id}`);
+        }
+      };
+      prompt('Pick a cone!', 'ice_pick');
+      setTray(chip('cone', pic('cone'), 'Cone', 'big') + chip('cup', pic('cup'), 'Cup', 'big'));
+    };
+    round();
+  }
+};
+
+GAMES.pizza = {
+  label: 'Pizza', bg: '#ef4b4b', sh: '#b82f2f',
+  icon: `<image href="assets/img/pizza_icon.webp" x="5" y="5" width="90" height="90"/>`,
+  start() {
+    preload(PTOPS.map(t => `p_${t}`).concat(['pz_cheese', 'pz_top', 'pz_bake', 'pz_hot', 'n1', 'n2', 'n3', 'n4', 'n5', 'n6']));
+    const round = () => {
+      let step = 0, pieces = 0, current = null, eaten = 0;
+      stage.innerHTML = `<div class="pie"><div class="layers">${pic('dough')}<i class="lay sauce"></i><i class="lay cheese"></i></div></div>
+        <div class="tray"></div><div class="ovenbox">${pic('oven')}</div>`;
+      const pie = stage.querySelector('.pie'), tray = stage.querySelector('.tray'), oven = stage.querySelector('.ovenbox');
+      const setTray = html => { tray.innerHTML = html; tray.querySelectorAll('.chip').forEach(c => tap(c, () => choose(c))); };
+      const drop = (id, x, y) => {
+        if (pieces >= 16) { sfx.nope(); return; }
+        pieces++;
+        const e = document.createElement('div');
+        e.className = 'ptop'; e.style.cssText = `left:${x}%;top:${y}%`;
+        e.innerHTML = `<img class="pic" src="assets/img/top_${id}.webp" alt="" style="transform:rotate(${Math.round(Math.random() * 360)}deg)">`;
+        pie.appendChild(e);
+        sfx.pop(); prompt(`${cap1(id)}!`, `p_${id}`);
+      };
+      const anywhere = () => { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * 30; return [50 + r * Math.cos(a), 50 + r * Math.sin(a)]; };
+      const bake = () => {
+        step = 3; tray.innerHTML = '';
+        prompt('Into the oven!', 'pz_bake');
+        oven.classList.add('on');
+        later(() => {
+          const [px, py] = mid(pie), o = oven.getBoundingClientRect();
+          pie.style.transform = `translate(${o.left + o.width / 2 - px}px,${o.top + o.height * 0.6 - py}px) scale(.3)`;
+        }, 450);
+        later(() => { pie.style.opacity = 0; oven.classList.add('hot'); sfx.boing(); }, 1300);
+        later(() => {
+          pie.classList.add('baked'); pie.style.opacity = 1; pie.style.transform = '';
+          oven.classList.remove('on', 'hot');
+          sfx.yay(); prompt('Hot pizza! Let\'s eat!', 'pz_hot'); step = 4;
+        }, 3400);
+      };
+      const choose = c => {
+        const id = c.dataset.id;
+        if (id === 'sauce' && step === 0) {
+          step = 1; pie.querySelector('.sauce').classList.add('on'); sfx.boing();
+          prompt('Now the cheese!', 'pz_cheese');
+          setTray(chip('cheese', pic('cheese'), 'Cheese', 'big'));
+        } else if (id === 'cheese' && step === 1) {
+          step = 2; pie.querySelector('.cheese').classList.add('on'); sfx.boing();
+          prompt('Add your toppings!', 'pz_top');
+          setTray(PTOPS.map(t => chip(t, pic(`top_${t}`), t)).join('') + chip('oven', pic('oven'), 'Bake it', 'go'));
+        } else if (id === 'oven' && step === 2) {
+          bake();
+        } else if (PTOPS.includes(id) && step === 2) {
+          current = id;
+          tray.querySelectorAll('.chip').forEach(x => x.classList.toggle('sel', x === c));
+          drop(id, ...anywhere());
+        }
+      };
+      tap(pie, e => {
+        if (step === 2) {
+          const r = pie.getBoundingClientRect();
+          let x = e.clientX ? (e.clientX - r.left) / r.width * 100 : 50, y = e.clientX ? (e.clientY - r.top) / r.height * 100 : 50;
+          if (!e.clientX || Math.hypot(x - 50, y - 50) > 36) [x, y] = anywhere();
+          drop(current || pick(PTOPS), x, y);
+        } else if (step === 4 && eaten < 6) {
+          eaten++;
+          pie.style.setProperty('--eaten', eaten);
+          const r = pie.getBoundingClientRect(), a = (eaten - 0.5) * Math.PI / 3;
+          burst(r.left + r.width / 2 + Math.sin(a) * r.width * 0.3, r.top + r.height / 2 - Math.cos(a) * r.height * 0.3, '#ffcb1f');
+          sfx.pop(); prompt(String(eaten), `n${eaten}`, ['One', 'Two', 'Three', 'Four', 'Five', 'Six'][eaten - 1]);
+          if (eaten === 6) later(() => { prompt('All gone! Yummy!', 'pz_done'); cheer(); later(round, 3000); }, 900);
+        }
+      });
+      prompt('Put on the sauce!', 'pz_sauce');
+      setTray(chip('sauce', pic('sauce_jar'), 'Sauce', 'big'));
+    };
+    round();
   }
 };
 

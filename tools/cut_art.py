@@ -18,6 +18,12 @@ PICKS = {
     "sheep": "sheep_s11", "pig": "pig_s23", "lion": "lion_s11", "frog": "frog_s11",
     "apple": "apple_s11", "banana": "banana_s11", "orange": "orange_s11", "strawberry": "strawberry_s11",
     "basket": "basket_s11",
+    "cone": "cone_s11", "cup": "cup_s11", "scoop_strawberry": "scoop_strawberry_s11", "scoop_chocolate": "scoop_chocolate_s11",
+    "scoop_vanilla": "scoop_vanilla_s11", "scoop_mint": "scoop_mint_s11", "scoop_blueberry": "scoop_blueberry_s23",
+    "cherry": "cherry_s11", "cookie": "cookie_s11", "icecream_icon": "icecream_icon_s11",
+    "dough": "dough_s23", "top_tomato": "top_tomato_s11", "top_mushroom": "top_mushroom_s11", "top_pepper": "top_pepper_s11",
+    "top_olive": "top_olive_s11", "top_pineapple": "top_pineapple_s11", "sauce_jar": "sauce_jar_s11", "cheese": "cheese_s11",
+    "oven": "oven_s23", "pizza_icon": "pizza_icon_s11",
 }
 SCENES = {"bg": "bg_s11"}
 
