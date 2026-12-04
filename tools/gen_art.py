@@ -38,6 +38,12 @@ SUBJECTS = {
     "strawberry": (f"a single plump red strawberry with green leaves on top, {FACE}", "blue"),
     "tree":    ("a cute round leafy green cartoon tree with a short brown trunk, no face, whole tree visible, front view", "magenta"),
     "flowers": ("a small cheerful clump of cartoon flowers, red, yellow and purple blooms with green leaves, no face, whole plant visible, front view", "blue"),
+    "papa": ("a friendly young dad superhero with a spider theme, original character design: a Southeast Asian man from Myanmar "
+             "with fair light skin, a clean-shaven smooth face with no beard and no moustache, short neat black hair showing under "
+             "the hat, warm dark brown eyes and a big kind smile, a normal slim healthy build, not muscular, wearing a teal full-body "
+             "hero suit with a round white cobweb emblem on the chest, an orange mask around the eyes that leaves the rest of the face "
+             "uncovered, orange gloves, orange boots and a short orange cape, a tall white chef hat and a white cooking apron, "
+             "giving a thumbs up, full body visible from head to feet", "magenta"),
     "basket": ("an empty woven wicker basket seen from the front, wide open top, light brown, no handle, whole basket visible", "magenta"),
 }
 OBJ = "3D animated cartoon food render in the style of a modern family animation film, "
@@ -65,7 +71,22 @@ OBJECTS = {
     "oven":       ("one cute round brick pizza oven with a big dark arched opening in the front and a warm orange fire glowing inside, small chimney on top, front view, whole oven visible", "blue"),
     "pizza_icon": (f"one whole round baked pizza with melted cheese, tomato slices, mushrooms and green pepper, {TOP}", "blue"),
 }
+OBJECTS.update({
+    "dough_ball":  ("one smooth round ball of raw pizza dough dusted with a little flour, just the dough ball alone, front view", "blue"),
+    "rolling_pin": ("one wooden rolling pin lying perfectly horizontal, with two handles, side view, whole rolling pin visible", "blue"),
+    "ladle":       ("one metal soup ladle full of red tomato sauce, handle pointing up to the right, whole ladle visible", "blue"),
+    "grater":      ("one hand holding nothing, just a small pile of grated yellow mozzarella cheese shreds, top view", "blue"),
+    "cutter":      ("one pizza cutter wheel with a red handle, handle pointing up, whole cutter visible, front view", "blue"),
+    "bowl":        (f"one empty round white ceramic bowl, {TOP}", "magenta"),
+    "top_pepperoni": (f"one single round slice of red pepperoni sausage, {TOP}", "blue"),
+    "top_corn":      (f"three yellow sweetcorn kernels close together, {TOP}", "magenta"),
+    "top_basil":     (f"one single fresh green basil leaf, {TOP}", "magenta"),
+})
 SCENES = {
+    "kitchen": ("3D animated cartoon background scene in the style of a modern family animation film, inside a cozy cheerful pizzeria "
+                "kitchen, warm red brick wall with wooden shelves holding jars and plants across the top half, a huge clean light "
+                "wooden kitchen counter table top filling the whole bottom half of the picture, the counter is completely empty, "
+                "warm soft light, nobody in the scene, no food on the counter, no text, no watermark", 1536, 1024),
     "bg": ("3D animated cartoon background scene in the style of a modern family animation film, a huge clear bright blue sky "
            "with a few fluffy white clouds filling the top three quarters of the picture, far away along the bottom a cheerful "
            "pastel toy city skyline of small rounded colourful buildings, soft green grassy hills in the foreground along the "

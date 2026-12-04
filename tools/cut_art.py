@@ -23,9 +23,12 @@ PICKS = {
     "cherry": "cherry_s11", "cookie": "cookie_s11", "icecream_icon": "icecream_icon_s11",
     "dough": "dough_s23", "top_tomato": "top_tomato_s11", "top_mushroom": "top_mushroom_s11", "top_pepper": "top_pepper_s11",
     "top_olive": "top_olive_s11", "top_pineapple": "top_pineapple_s11", "sauce_jar": "sauce_jar_s11", "cheese": "cheese_s11",
-    "oven": "oven_s23", "tree": "tree_s11", "flowers": "flowers_s11", "pizza_icon": "pizza_icon_s11",
+    "oven": "oven_s23", "tree": "tree_s11", "papa": "papa_s47", "chef": "chef_s23",
+    "dough_ball": "dough_ball_s11", "rolling_pin": "rolling_pin_s11", "ladle": "ladle_s11", "grater": "grater_s11",
+    "cutter": "cutter_s11", "bowl": "bowl_s11", "top_pepperoni": "top_pepperoni_s23", "top_corn": "top_corn_s23",
+    "top_basil": "top_basil_s11", "flowers": "flowers_s11", "pizza_icon": "pizza_icon_s11",
 }
-SCENES = {"bg": "bg_s11"}
+SCENES = {"bg": "bg_s11", "kitchen": "kitchen_s11"}
 
 
 def chroma(a):

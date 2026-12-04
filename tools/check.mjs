@@ -21,7 +21,7 @@ else {
 const ANIMALS = ['cow', 'dog', 'cat', 'duck', 'sheep', 'pig', 'lion', 'frog'];
 const FRUITS = ['apple', 'banana', 'orange', 'strawberry'];
 const FLAVOURS = ['strawberry', 'chocolate', 'vanilla', 'mint', 'blueberry'];
-const PTOPS = ['tomato', 'mushroom', 'pepper', 'olive', 'pineapple'];
+const PTOPS = ['tomato', 'mushroom', 'pepperoni', 'pepper', 'olive', 'pineapple', 'corn', 'basil'];   // pictures only, the pizza game is silent
 const images = new Set(['tree', 'flowers', ...ANIMALS, ...FRUITS, ...FLAVOURS.map(f => `scoop_${f}`), ...PTOPS.map(p => `top_${p}`)]);
 for (const m of html.matchAll(/pic\('([a-z0-9_]+)'\)/g)) images.add(m[1]);
 for (const m of html.matchAll(/assets\/img\/([a-z0-9_]+)\.webp/g)) images.add(m[1]);
@@ -41,11 +41,10 @@ for (const c of COLOURS) {
 }
 for (const a of ANIMALS) clips.push(`a_${a}`);
 clips.push('ice_pick', 'ice_scoop', 'ice_top', 'ice_eat', 'yum', 'scoop1', 'scoop2', 'scoop3', 't_cherry', 't_sprinkles', 't_cookie',
-  'pz_sauce', 'pz_cheese', 'pz_top', 'pz_bake', 'pz_hot', 'pz_done', 'n6');
+  'n6');
 clips.push('hs_walls', 'hs_roof', 'hs_door', 'hs_win', 'hs_chim', 'hs_garden', 'hs_done', 'w_square', 'w_circle', 'w_star',
   'gd_tree', 'gd_flowers', 'gd_dog', 'gd_cat');
 for (const f of FLAVOURS) clips.push(`fl_${f}`);
-for (const p of PTOPS) clips.push(`p_${p}`);
 for (let i = 1; i <= 5; i++) clips.push(`n${i}`);
 for (const f of FRUITS) {
   clips.push(`count_${f}`);
@@ -54,6 +53,12 @@ for (const f of FRUITS) {
 for (const id of clips) {
   if (!existsSync(join(root, 'assets', 'audio', `${id}.mp3`))) problems.push(`missing voice clip: assets/audio/${id}.mp3`);
 }
+
+// 4. PWA files
+for (const f of ['manifest.webmanifest', 'sw.js', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/maskable-512.png']) {
+  if (!existsSync(join(root, f))) problems.push(`missing PWA file: ${f}`);
+}
+try { JSON.parse(readFileSync(join(root, 'manifest.webmanifest'), 'utf8')); } catch (e) { problems.push(`manifest is not valid JSON: ${e.message}`); }
 
 if (problems.length) {
   console.error(`FAILED: ${problems.length} problem(s)\n- ${problems.join('\n- ')}`);

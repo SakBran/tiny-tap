@@ -18,7 +18,6 @@ ANIMALS = {"cow": "Moooo!", "dog": "Woof! Woof!", "cat": "Meow!", "duck": "Quack
            "sheep": "Baaa!", "pig": "Oink! Oink!", "lion": "Roar!", "frog": "Ribbit! Ribbit!"}
 FRUITS = {"apple": "apples", "banana": "bananas", "orange": "oranges", "strawberry": "strawberries"}
 FLAVOURS = ["strawberry", "chocolate", "vanilla", "mint", "blueberry"]
-PIZZA_TOPPINGS = ["tomato", "mushroom", "pepper", "olive", "pineapple"]
 NUMBERS = ["One", "Two", "Three", "Four", "Five"]
 
 
@@ -39,13 +38,10 @@ def lines():
         "hs_chim": "Put on the chimney!", "hs_garden": "Decorate the garden!", "hs_done": "What a lovely house!",
         "w_square": "Square windows!", "w_circle": "Round windows!", "w_star": "Star windows!",
         "gd_tree": "A tree!", "gd_flowers": "Flowers!", "gd_dog": "A dog!", "gd_cat": "A cat!",
-        "pz_sauce": "Put on the sauce!", "pz_cheese": "Now the cheese!", "pz_top": "Add your toppings!",
-        "pz_bake": "Into the oven!", "pz_hot": "Hot pizza! Let's eat!", "pz_done": "All gone! Yummy!", "n6": "Six!",
+        "n6": "Six!",
     })
     for f in FLAVOURS:
         d[f"fl_{f}"] = f"{f.capitalize()}!"
-    for t in PIZZA_TOPPINGS:
-        d[f"p_{t}"] = f"{t.capitalize()}!"
     for c in COLOURS:
         d[f"c_{c}"] = f"{c.capitalize()}!"
     for a, s in ANIMALS.items():

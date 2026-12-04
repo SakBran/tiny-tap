@@ -1,0 +1,17 @@
+{
+  "name": "Tiny Tap – Toddler Games",
+  "short_name": "Tiny Tap",
+  "description": "Gentle tap games for toddlers with Webby the spider hero.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#8fd0ff",
+  "theme_color": "#12b5a6",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
