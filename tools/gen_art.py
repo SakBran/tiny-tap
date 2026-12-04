@@ -44,6 +44,18 @@ SUBJECTS = {
              "hero suit with a round white cobweb emblem on the chest, an orange mask around the eyes that leaves the rest of the face "
              "uncovered, orange gloves, orange boots and a short orange cape, a tall white chef hat and a white cooking apron, "
              "giving a thumbs up, full body visible from head to feet", "magenta"),
+    "papa_cute": ("a cute friendly cartoon dad superhero with a spider theme, original character design, stylised with a big round head "
+                  "and big sparkling friendly eyes like a children's toy figure, a young Southeast Asian man from Myanmar with fair light "
+                  "skin, a clean-shaven smooth face, short neat black hair, a big warm smile, a normal slim build, wearing a teal hero "
+                  "suit with a round white cobweb emblem on the chest, an orange mask around the eyes, orange gloves, boots and short "
+                  "cape, a tall white chef hat and a white apron, waving hello, full body visible from head to feet", "magenta"),
+    "papa_dad": ("a cute friendly cartoon dad superhero with a spider theme, original character design, stylised like a children's toy "
+                 "figure with a big round head and big warm friendly dark eyes, a young East Asian man with fair light skin, a round "
+                 "full face with soft chubby cheeks, a clean-shaven face, thick short black hair styled up in a textured quiff with "
+                 "short faded sides, a gentle kind smile, a sturdy slightly chubby build, wearing a teal hero suit with a round white "
+                 "cobweb emblem on the chest, a small thin orange mask around the eyes that leaves the whole face and all the hair "
+                 "uncovered, no hood, no hat, orange gloves, orange boots and a short orange cape, a white cooking apron, waving "
+                 "hello with one hand, full body visible from head to feet", "magenta"),
     "basket": ("an empty woven wicker basket seen from the front, wide open top, light brown, no handle, whole basket visible", "magenta"),
 }
 OBJ = "3D animated cartoon food render in the style of a modern family animation film, "
@@ -82,6 +94,12 @@ OBJECTS.update({
     "top_corn":      (f"three yellow sweetcorn kernels close together, {TOP}", "magenta"),
     "top_prawn":     (f"one single cooked pink prawn shrimp curled up, {TOP}", "blue"),
     "top_ham":       (f"one single small square piece of pink ham meat, {TOP}", "blue"),
+    "oven_wide":  ("one big wide brick pizza oven seen straight from the front, a very wide low arched opening that takes up most of "
+                   "the front, a flat empty stone floor inside the opening, a warm orange fire glowing at the back, no pizza inside, "
+                   "whole oven visible", "blue"),
+    "jar_chili":  ("one glass spice shaker jar with a metal lid with holes, full of bright red chili flakes, front view, whole jar visible", "blue"),
+    "jar_herb":   ("one glass spice shaker jar with a metal lid with holes, full of dried green herbs, front view, whole jar visible", "magenta"),
+    "jar_honey":  ("one glass honey jar full of golden honey with a wooden honey dipper stick in it, front view, whole jar visible", "blue"),
     "top_basil":     (f"one single fresh green basil leaf, {TOP}", "magenta"),
 })
 SCENES = {

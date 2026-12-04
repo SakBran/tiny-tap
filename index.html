@@ -283,6 +283,29 @@ h1 span:nth-child(3n){animation-delay:-1.2s}
   .bowlc,.friend{width:min(7.7vw,23vh);width:min(7.7vw,23dvh)}
 }
 
+/* pizza shop v3: shelf jars, an oven the pizza really fits into */
+.kit{grid-template:"jars jars jars" 11% "ovn ovn ovn" 27% "papa board chef" auto "tray tray tray" 1fr / 1fr auto 1fr}
+.jars{grid-area:jars;align-self:stretch;justify-self:stretch;display:flex;gap:7vw;align-items:flex-end;justify-content:center;
+  background:linear-gradient(transparent 0 86%,#9a6638 86% 94%,#6f4524 94%);padding-bottom:1.2%}
+.jar{position:relative;z-index:8;height:88%;touch-action:none;transition:transform .35s;animation:bob 2.2s ease-in-out infinite}
+.jar:nth-child(2){animation-delay:-.7s}.jar:nth-child(3){animation-delay:-1.4s}
+.jar img{height:100%;width:auto;pointer-events:none;filter:drop-shadow(0 3px 3px #0006)}
+.jar.held{transition:none;animation:none;z-index:11}
+.ovn{height:98%}
+.ovn .pic{max-width:96%}
+.ring{top:-4%;width:15%;margin-left:-7.5%}
+.pie2{width:min(54vw,27vh);width:min(54vw,27dvh)}
+.who,.who.chef{align-self:end}
+.who{height:min(54vw,27vh);height:min(54vw,27dvh)}
+.who.chef{height:min(34vw,17vh);height:min(34vw,17dvh)}
+@media (orientation:landscape){
+  .kit{grid-template:"papa ovn jars" 46% "chef board tray" 54% / 18% auto 1fr}
+  .jars{align-self:center;height:62%;gap:3vw}
+  .pie2{width:min(17vw,38vh);width:min(17vw,38dvh)}
+  .who{height:96%}
+  .who.chef{height:90%}
+}
+
 /* ---------- hero ---------- */
 .sidekick{position:absolute;left:2%;bottom:2%;width:min(26vw,20vh);width:min(26vw,20dvh);z-index:3;pointer-events:none;animation:bob 2.4s ease-in-out infinite}
 .sidekick.shoot{animation:shoot .25s}
@@ -917,15 +940,16 @@ GAMES.pizza = {
       const order = ['roll', 'sauce', 'cheese', 'tops', 'bake', 'cut', 'eat'];
       let step = '', prog = 0, placed = 0, cuts = 0, eaten = 0, down = false, at = null, from = null, homeAt = null, cutDone = false, idle = 0, eaters = [];
       const canBake = () => step === 'bake' || step === 'tops';      /* the oven is open as soon as the cheese is on */
-      let showOven = false;
+      let showOven = false, rolled = false;
       stage.innerHTML = `<div class="kit">
+        <div class="jars">${['chili', 'herb', 'honey'].map(j => `<button class="jar" data-id="${j}" aria-label="${j}"><img src="assets/img/jar_${j}.webp" alt=""></button>`).join('')}</div>
         <div class="who papa">${pic('papa')}</div>
-        <div class="ovn">${pic('oven')}<i class="ring"></i></div>
+        <div class="ovn">${pic('oven_wide')}<i class="ring"></i></div>
         <div class="who chef">${pic('chef')}</div>
         <div class="board"><div class="pie2">
           <img class="ball" src="assets/img/dough_ball.webp" alt=""><img class="base" src="assets/img/dough.webp" alt="">
           <canvas class="sauce" width="256" height="256"></canvas><canvas class="cheese" width="256" height="256"></canvas>
-          <div class="tops"></div><div class="cuts"></div></div></div>
+          <div class="tops"></div><canvas class="extras" width="256" height="256"></canvas><div class="cuts"></div></div></div>
         <div class="tray2"></div>
         <img class="tool" alt=""><div class="hand"><img class="htool" alt="">${PZ_HAND}</div></div>`;
       const $k = q => stage.querySelector(q);
@@ -1038,7 +1062,7 @@ GAMES.pizza = {
         step = ''; clearTimeout(idle); timers.delete(idle);
         tray.innerHTML = ''; ovn.classList.remove('ready');
         const o = ovn.getBoundingClientRect();
-        pie.style.transform = `translate(${o.left + o.width / 2 - homeAt[0]}px,${o.top + o.height * 0.62 - homeAt[1]}px) scale(.28)`;
+        pie.style.transform = `translate(${o.left + o.width / 2 - homeAt[0]}px,${o.top + o.height * 0.66 - homeAt[1]}px) scale(.94,.34)`;
         later(() => { pie.style.opacity = 0; ovn.classList.add('hot'); sfx.boing(); talk(papa); }, 550);
         later(() => {
           pie.classList.add('baked'); pie.style.opacity = 1; pie.style.transform = '';
@@ -1137,7 +1161,7 @@ GAMES.pizza = {
           ball.style.opacity = 1 - prog; ball.style.transform = `scale(${0.5 + prog * 0.55},${0.5 + prog * 0.3})`;
           base.style.opacity = prog; base.style.transform = `scale(${0.45 + prog * 0.55})`;
           if (Math.floor(prog * 6) > Math.floor(before * 6)) sfx.tap();
-          if (prog >= 1) next();
+          if (prog >= 1) { rolled = true; next(); }
         } else if (canBake()) {
           pie.style.transform = `translate(${e.clientX - from[0]}px,${e.clientY - from[1]}px)`;
         } else if (step === 'cut') {
@@ -1156,6 +1180,42 @@ GAMES.pizza = {
         }
       };
       pie.addEventListener('pointerup', up); pie.addEventListener('pointercancel', up);
+
+      /* shelf jars: drag one over the pizza and shake it; chili and herbs sprinkle, honey drizzles */
+      const xg = $k('canvas.extras').getContext('2d');
+      const DUST = { chili: ['#d8281b', '#f0552e', '#a81c12'], herb: ['#4d8a2f', '#2f6b1f', '#7fae45'] };
+      kit.querySelectorAll('.jar').forEach(j => {
+        let held = false, start = null, prev = null, ticks = 0;
+        j.addEventListener('pointerdown', e => {
+          e.preventDefault();
+          try { j.setPointerCapture(e.pointerId); } catch (x) {}
+          held = true; start = [e.clientX, e.clientY]; prev = null; j.classList.add('held'); sfx.tap();
+        });
+        j.addEventListener('pointermove', e => {
+          if (!held) return;
+          const r = pie.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          const over = rolled && eaten < 6 && pie.style.opacity !== '0' && Math.hypot(x - 0.5, y - 0.5) < 0.5;
+          j.style.transform = `translate(${e.clientX - start[0]}px,${e.clientY - start[1] - (over ? j.offsetHeight * 0.9 : 0)}px) rotate(${over ? 155 : 0}deg)`;
+          if (!over) { prev = null; return; }
+          clipTo(xg, 0.4);
+          if (j.dataset.id === 'honey') {
+            xg.lineCap = 'round'; xg.lineJoin = 'round';
+            const a = prev || [x, y];
+            xg.strokeStyle = '#e8a511'; xg.lineWidth = 9; xg.beginPath(); xg.moveTo(a[0] * 256, a[1] * 256); xg.lineTo(x * 256, y * 256); xg.stroke();
+            xg.strokeStyle = '#ffd95e'; xg.lineWidth = 3; xg.beginPath(); xg.moveTo(a[0] * 256 - 1.5, a[1] * 256 - 1.5); xg.lineTo(x * 256 - 1.5, y * 256 - 1.5); xg.stroke();
+          } else {
+            for (let i = 0; i < 4; i++) {
+              const an = Math.random() * 7, d = Math.random() * 20;
+              xg.fillStyle = pick(DUST[j.dataset.id]);
+              xg.beginPath(); xg.ellipse(x * 256 + Math.cos(an) * d, y * 256 + Math.sin(an) * d, 2.6, 1.6, Math.random() * 3, 0, 7); xg.fill();
+            }
+          }
+          xg.restore(); prev = [x, y];
+          if (++ticks % 5 === 0) sfx.tap();
+        });
+        const back = () => { if (!held) return; held = false; j.classList.remove('held'); j.style.transform = ''; };
+        j.addEventListener('pointerup', back); j.addEventListener('pointercancel', back);
+      });
 
       if (intro) { talk(papa); again(chef, 'chomp'); later(() => go('roll'), 900); }
       else go('roll');
