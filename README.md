@@ -19,7 +19,7 @@ Everything was made on a local PC:
 | Find | Hears "Find the blue star" and taps it | Colour and shape recognition, listening |
 | Count | Taps fruit into a basket while counting 1–5 | One-to-one counting, numerals |
 | Ice cream | Picks a cone, stacks up to 3 scoops, adds toppings, feeds Webby | Flavour and colour words, counting to 3, sequencing |
-| Pizza | Webby's Pizza Shop with Papa hero: roll the dough, paint sauce, sprinkle cheese, drag toppings, slide into the oven, cut, share 6 slices. Five levels, one star each. No words or voice: a tutorial hand shows each move | Fine-motor control, sequencing, cause and effect, counting to 6 |
+| Pizza | Webby's Pizza Shop with Papa hero. Free creative play: roll the dough, paint sauce, sprinkle cheese, drag on any toppings in any amount, slide into the oven, cut, then drag each slice to whoever should eat it (or just let go to eat it yourself). No levels, no score, no words or voice: a tutorial hand shows each move | Creativity, fine-motor control, sequencing, cause and effect |
 | House | Picks walls, roof, door, windows and chimney one by one, then decorates the garden | Colours and shapes, parts of a house, sequencing |
 
 There is no score, timer or way to lose. A wrong tap only wobbles; after two misses the

@@ -261,11 +261,11 @@ h1 span:nth-child(3n){animation-delay:-1.2s}
 .pie2.baked .base{filter:sepia(.3) saturate(1.3) brightness(.95) drop-shadow(0 .6vmin .8vmin #0005)}
 .pie2.baked canvas{filter:sepia(.3) saturate(1.3) brightness(.95)}
 .cuts i{position:absolute;left:calc(50% - 2px);top:5%;width:4px;height:90%;background:#fff;border-radius:2px;box-shadow:0 0 0 1px #0003;animation:popin .25s}
-.tray2{grid-area:tray;align-self:center;display:grid;grid-template-columns:repeat(4,auto);gap:8px;justify-content:center;align-items:center}
-.bowlc{position:relative;width:min(21vw,10vh);width:min(21vw,10dvh);aspect-ratio:1;touch-action:none;animation:popin .35s backwards}
+.tray2{grid-area:tray;align-self:center;display:grid;grid-template-columns:repeat(5,auto);gap:6px;justify-content:center;align-items:center}
+.bowlc{position:relative;width:min(17.6vw,10.5vh);width:min(17.6vw,10.5dvh);aspect-ratio:1;touch-action:none;animation:popin .35s backwards}
 .bowlc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 3px #0005)}
 .bowlc .in{inset:21%;width:58%;height:58%;filter:none}
-.friend{width:min(21vw,10vh);width:min(21vw,10dvh)}
+.friend{width:min(17.6vw,10.5vh);width:min(17.6vw,10.5dvh)}
 .friend{animation:popin .35s backwards}
 .dragp{position:absolute;left:0;top:0;width:15vmin;margin:-7.5vmin 0 0 -7.5vmin;pointer-events:none;z-index:9;filter:drop-shadow(0 4px 4px #0006)}
 .tool{position:absolute;left:0;top:0;width:28vmin;margin:-7vmin 0 0 -14vmin;pointer-events:none;z-index:9;opacity:0;transition:opacity .15s;filter:drop-shadow(0 4px 4px #0006)}
@@ -275,18 +275,12 @@ h1 span:nth-child(3n){animation-delay:-1.2s}
 .htool{position:absolute;left:-45%;top:-70%;width:170%;opacity:.9;filter:drop-shadow(0 3px 3px #0005)}
 .htool:not([src]){display:none}
 .slice{position:absolute;left:0;top:0;width:24vmin;margin:-12vmin 0 0 -12vmin;clip-path:polygon(50% 50%,50% 0,100% 0,100% 22%);pointer-events:none;z-index:8}
-.pzstars{position:absolute;top:0;left:50%;transform:translateX(-50%);display:flex;gap:3px;z-index:7;background:#0003;border-radius:99px;padding:2px 8px}
-.pzstars i{display:block;width:5.5vmin;max-width:26px}
-.pzstars svg{fill:#0005;stroke:#fff;stroke-width:1.5}
-.pzstars .on svg{fill:#ffd23f}
-.pzstars .new{animation:spin .9s}
 @keyframes spinhand{to{transform:rotate(360deg)}}
 @media (orientation:landscape){
   .kit{grid-template:"papa board ovn" 46% "chef board tray" 54% / 20% auto 1fr}
   .who.chef{height:92%}
   .pie2{width:min(34vw,76vh);width:min(34vw,76dvh)}
-  .bowlc,.friend{width:min(8.6vw,23vh);width:min(8.6vw,23dvh)}
-  .pzstars{left:auto;right:1%;transform:none}
+  .bowlc,.friend{width:min(7.7vw,23vh);width:min(7.7vw,23dvh)}
 }
 
 /* ---------- hero ---------- */
@@ -840,9 +834,7 @@ const mid = el => { const r = el.getBoundingClientRect(); return [r.left + r.wid
 const cap1 = w => `${w[0].toUpperCase()}${w.slice(1)}`;
 const ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg>`;
 const FLAVOURS = ['strawberry', 'chocolate', 'vanilla', 'mint', 'blueberry'];
-const PZ_TOPS = ['tomato', 'mushroom', 'pepperoni', 'pepper', 'olive', 'pineapple', 'corn', 'basil'];
-const PZ_LEVELS = [{ tops: 0 }, { tops: 3, need: 3 }, { tops: 4, need: 3, cut: true }, { tops: 8, need: 5, cut: true }, { tops: 8, need: 5, cut: true, friends: true }];
-const PZ_STAR = '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.6 7.1L12 17.8 5.6 21.4l1.6-7.1L1.8 9.4 9 8.6z"/></svg>';
+const PZ_TOPS = ['tomato', 'mushroom', 'pepperoni', 'ham', 'prawn', 'pepper', 'olive', 'pineapple', 'corn', 'basil'];
 const PZ_HAND = '<svg viewBox="0 0 48 48"><circle cx="21" cy="13" r="11" fill="#fff" opacity=".45"/><path d="M17 12a4 4 0 0 1 8 0v12l8.5 2.2a5 5 0 0 1 3.6 6L35 42H20l-8.6-10.5a3.4 3.4 0 0 1 5-4.6L17 28z" fill="#fff" stroke="#2b2233" stroke-width="2.5" stroke-linejoin="round"/></svg>';
 
 GAMES.icecream = {
@@ -914,20 +906,18 @@ GAMES.icecream = {
 GAMES.pizza = {
   label: 'Pizza', bg: '#ef4b4b', sh: '#b82f2f',
   icon: `<image href="assets/img/pizza_icon.webp" x="5" y="5" width="90" height="90"/>`,
-  /* Webby's Pizza Shop: Papa shows each step, the child does it by rubbing and dragging. Five levels, one star each. */
+  /* Webby's Pizza Shop: free creative play. Any toppings, any amount, feed anyone. No levels, no score. */
   start() {
     /* this game has no spoken voice at all: pictures, the tutorial hand and sound effects only */
     const prompt = () => {}, voice = () => {};
     hush(); last = null; capText.textContent = '';
     game.classList.add('kitchen');
-    let stars = 0;
-    try { stars = Math.max(0, Math.min(5, +localStorage.getItem('tinytap-pizza-stars') || 0)); } catch (e) {}
     const round = intro => {
-      const lv = PZ_LEVELS[Math.min(stars, 4)];
-      const tops = PZ_TOPS.slice(0, lv.tops);
-      const order = ['roll', 'sauce', 'cheese'].concat(lv.tops ? ['tops'] : [], ['bake'], lv.cut ? ['cut'] : [], ['eat']);
+      const tops = PZ_TOPS;
+      const order = ['roll', 'sauce', 'cheese', 'tops', 'bake', 'cut', 'eat'];
       let step = '', prog = 0, placed = 0, cuts = 0, eaten = 0, down = false, at = null, from = null, homeAt = null, cutDone = false, idle = 0, eaters = [];
-      const canBake = () => step === 'bake' || (step === 'tops' && placed >= lv.need);
+      const canBake = () => step === 'bake' || step === 'tops';      /* the oven is open as soon as the cheese is on */
+      let showOven = false;
       stage.innerHTML = `<div class="kit">
         <div class="who papa">${pic('papa')}</div>
         <div class="ovn">${pic('oven')}<i class="ring"></i></div>
@@ -937,7 +927,6 @@ GAMES.pizza = {
           <canvas class="sauce" width="256" height="256"></canvas><canvas class="cheese" width="256" height="256"></canvas>
           <div class="tops"></div><div class="cuts"></div></div></div>
         <div class="tray2"></div>
-        <div class="pzstars">${[0, 1, 2, 3, 4].map(i => `<i class="${i < stars ? 'on' : ''}">${PZ_STAR}</i>`).join('')}</div>
         <img class="tool" alt=""><div class="hand"><img class="htool" alt="">${PZ_HAND}</div></div>`;
       const $k = q => stage.querySelector(q);
       const kit = $k('.kit'), pie = $k('.pie2'), papa = $k('.papa'), chef = $k('.chef'), ovn = $k('.ovn'), tray = $k('.tray2'),
@@ -988,14 +977,16 @@ GAMES.pizza = {
         const k = kit.getBoundingClientRect(), r = pie.getBoundingClientRect(), o = ovn.getBoundingClientRect(), t = tray.getBoundingClientRect();
         const c = [r.left + r.width / 2 - k.left, r.top + r.height / 2 - k.top], S = r.width;
         const circle = [[-0.2, -0.2], [0.2, -0.2], [0.2, 0.2], [-0.2, 0.2], [-0.2, -0.2]];
-        const shape = { roll: [[-0.3, 0], [0.3, 0], [-0.3, 0], [0.3, 0]], sauce: circle, cheese: circle, cut: [[-0.38, -0.38], [0.38, 0.38]], eat: [[0.1, -0.2], [0.1, -0.2]] }[step];
+        const shape = { roll: [[-0.3, 0], [0.3, 0], [-0.3, 0], [0.3, 0]], sauce: circle, cheese: circle, cut: [[-0.38, -0.38], [0.38, 0.38]] }[step];
+        const pp = papa.getBoundingClientRect();
         let path;
-        if (step === 'tops' && !canBake()) path = [[t.left + t.width * 0.3 - k.left, t.top + t.height * 0.35 - k.top], c];
+        if (step === 'tops' && !showOven) path = [[t.left + t.width * 0.3 - k.left, t.top + t.height * 0.35 - k.top], c];
         else if (canBake()) path = [c, [o.left + o.width / 2 - k.left, o.top + o.height * 0.65 - k.top]];
+        else if (step === 'eat') path = [c, [pp.left + pp.width / 2 - k.left, pp.top + pp.height / 2 - k.top]];
         else path = shape.map(q => [c[0] + q[0] * S, c[1] + q[1] * S]);
         const end = path[path.length - 1];
         hand.getAnimations().forEach(a => a.cancel());
-        const show = canBake() ? 'pizza_icon' : step === 'tops' ? `top_${tops[0]}` : TOOL[step];
+        const show = step === 'tops' && !showOven ? `top_${tops[0]}` : canBake() ? 'pizza_icon' : step === 'eat' ? 'pizza_icon' : TOOL[step];
         const ht = hand.querySelector('.htool');
         if (show) ht.src = `assets/img/${show}.webp`; else ht.removeAttribute('src');
         hand.animate(path.map(q => ({ transform: `translate(${q[0]}px,${q[1]}px)`, opacity: 1 }))
@@ -1009,7 +1000,7 @@ GAMES.pizza = {
       const SAY = {
         roll: ['Roll the dough!', 'pp_roll'], sauce: ['Paint the sauce!', 'pp_sauce'], cheese: ['Sprinkle the cheese!', 'pp_cheese'],
         tops: ['Drag the toppings on!', 'pp_top'], bake: ['Slide it into the oven!', 'pp_bake'], cut: ['Cut the pizza!', 'pp_cut'],
-        eat: lv.friends ? ['Share the pizza!', 'pp_party'] : ['Tap a slice to share!', 'pp_eat']
+        eat: ['Share the pizza!', 'pp_party']
       };
       const TOOL = { roll: 'rolling_pin', sauce: 'ladle', cheese: 'grater', cut: 'cutter' };
       const go = name => {
@@ -1024,7 +1015,7 @@ GAMES.pizza = {
         }
         if (name === 'eat') {
           for (let i = cuts; i < 3; i++) addCut(true);
-          tray.innerHTML = lv.friends ? ['cow', 'dog', 'cat', 'frog'].map(a => `<img class="friend" src="assets/img/${a}.webp" alt="">`).join('') : '';
+          tray.innerHTML = ['cow', 'dog', 'cat', 'frog', 'pig'].map(a => `<img class="friend" src="assets/img/${a}.webp" alt="">`).join('');
           eaters = [chef, papa].concat([...tray.querySelectorAll('.friend')]);
         }
         later(hint, 400);
@@ -1055,32 +1046,28 @@ GAMES.pizza = {
           step = 'bake'; next();
         }, 3800);
       };
-      const fly = to => {
-        const k = kit.getBoundingClientRect(), a = mid(pie), b = mid(to);
-        const sl = document.createElement('img'); sl.src = 'assets/img/pizza_icon.webp'; sl.className = 'slice'; sl.alt = ''; kit.appendChild(sl);
-        sl.animate([{ transform: `translate(${a[0] - k.left}px,${a[1] - k.top}px)` },
-                    { transform: `translate(${b[0] - k.left}px,${b[1] - k.top}px) scale(.35)`, opacity: 0.3 }], { duration: 600, easing: 'ease-in' })
-          .onfinish = () => { sl.remove(); again(to, 'chomp'); };
-      };
       const finish = () => {
         step = ''; clearTimeout(idle); timers.delete(idle);
-        later(() => { prompt('Mmm! Delicious!', 'pp_yum'); talk(papa); }, 800);
-        later(() => {
-          const gained = stars < 5;
-          if (gained) {
-            stars++;
-            try { localStorage.setItem('tinytap-pizza-stars', stars); } catch (e) {}
-            const st = kit.querySelectorAll('.pzstars i')[stars - 1]; st.classList.add('on', 'new');
-          }
-          cheer();
-          later(() => round(false), 3200);
-        }, 2700);
+        later(() => { talk(papa); again(chef, 'chomp'); cheer(); later(() => round(false), 3200); }, 900);
       };
-      const bite = () => {
-        if (eaten >= 6) return;
+      let piece = null;
+      const pieceTo = e => { const k = kit.getBoundingClientRect(); piece.style.transform = `translate(${e.clientX - k.left}px,${e.clientY - k.top}px)`; };
+      const take = e => {                       /* lift one slice off the pizza */
+        if (eaten >= 6 || piece) return;
         eaten++; pie.style.setProperty('--eaten', eaten);
-        fly(eaters[(eaten - 1) % eaters.length]);
-        sfx.pop(); prompt(String(eaten), `n${eaten}`, ['One', 'Two', 'Three', 'Four', 'Five', 'Six'][eaten - 1]);
+        piece = document.createElement('img'); piece.src = 'assets/img/pizza_icon.webp'; piece.className = 'slice'; piece.alt = '';
+        kit.appendChild(piece); pieceTo(e); sfx.tap();
+      };
+      const give = e => {                       /* dropped on someone: they eat it. Dropped anywhere else: the child eats it */
+        if (!piece) return;
+        const who = eaters.find(el => { const r = el.getBoundingClientRect(), m = r.width * 0.15; return e.clientX > r.left - m && e.clientX < r.right + m && e.clientY > r.top - m && e.clientY < r.bottom + m; });
+        const sl = piece; piece = null;
+        if (who) { again(who, 'chomp'); sfx.boing(); }
+        [0, 160, 320].forEach((d, i) => later(() => { burst(e.clientX, e.clientY, i % 2 ? '#ffcb1f' : '#e8a35c'); sfx.pop(); }, d));
+        sl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, fill: 'forwards' }).onfinish = () => sl.remove();
+        bite();
+      };
+      const bite = () => { prompt(String(eaten), `n${eaten}`, ['One', 'Two', 'Three', 'Four', 'Five', 'Six'][eaten - 1]);
         const k = kit.getBoundingClientRect(), c = mid(pie), n = document.createElement('b');
         n.className = 'bignum'; n.textContent = eaten; kit.appendChild(n);
         const here = `translate(${c[0] - k.left}px,${c[1] - k.top}px)`;
@@ -1106,14 +1093,13 @@ GAMES.pizza = {
           if (!ghost) return;
           ghost.remove(); ghost = null; if (step) nudge();
           const r = pie.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-          if (step !== 'tops' || Math.hypot(x - 0.5, y - 0.5) > 0.4 || placed >= 14) { sfx.nope(); return; }
+          if (step !== 'tops' || Math.hypot(x - 0.5, y - 0.5) > 0.4 || placed >= 60) { sfx.nope(); return; }
           placed++;
           const t = document.createElement('div'); t.className = 'ptop'; t.style.cssText = `left:${x * 100}%;top:${y * 100}%`;
           t.innerHTML = `<img class="pic" src="assets/img/top_${b.dataset.id}.webp" alt="" style="transform:rotate(${Math.round(Math.random() * 360)}deg)">`;
           $k('.tops').appendChild(t);
           sfx.pop(); prompt(`${cap1(b.dataset.id)}!`, `p_${b.dataset.id}`);
-          if (placed === lv.need) { ovn.classList.add('ready'); later(() => { if (step === 'tops') { talk(papa); hint(); } }, 1600); }
-          if (placed >= 14) next();
+          if (placed === 3) { showOven = true; ovn.classList.add('ready'); }
         };
         b.addEventListener('pointerup', drop); b.addEventListener('pointercancel', drop);
       };
@@ -1134,13 +1120,14 @@ GAMES.pizza = {
         try { pie.setPointerCapture(e.pointerId); } catch (x) {}
         down = true; at = [e.clientX, e.clientY]; from = at; cutDone = false;
         hand.getAnimations().forEach(a => a.cancel()); clearTimeout(idle); timers.delete(idle);
-        if (step === 'eat') { bite(); return; }
+        if (step === 'eat') { take(e); return; }
         if (TOOL[step]) { toolTo(e); tool.classList.add('on'); }
         if (canBake()) { homeAt = mid(pie); pie.classList.add('drag'); }
         stroke(e);
       });
       pie.addEventListener('pointermove', e => {
         if (!down || !step) return;
+        if (piece) { pieceTo(e); return; }
         const S = pie.offsetWidth, d = Math.hypot(e.clientX - at[0], e.clientY - at[1]);
         at = [e.clientX, e.clientY];
         if (TOOL[step]) toolTo(e);
@@ -1160,6 +1147,7 @@ GAMES.pizza = {
       const up = e => {
         if (!down) return;
         down = false; tool.classList.remove('on'); if (step) nudge();
+        if (piece) { give(e); return; }
         if (canBake()) {
           pie.classList.remove('drag');
           const o = ovn.getBoundingClientRect(), m = o.width * 0.2;

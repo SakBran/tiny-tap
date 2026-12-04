@@ -80,6 +80,8 @@ OBJECTS.update({
     "bowl":        (f"one empty round white ceramic bowl, {TOP}", "magenta"),
     "top_pepperoni": (f"one single round slice of red pepperoni sausage, {TOP}", "blue"),
     "top_corn":      (f"three yellow sweetcorn kernels close together, {TOP}", "magenta"),
+    "top_prawn":     (f"one single cooked pink prawn shrimp curled up, {TOP}", "blue"),
+    "top_ham":       (f"one single small square piece of pink ham meat, {TOP}", "blue"),
     "top_basil":     (f"one single fresh green basil leaf, {TOP}", "magenta"),
 })
 SCENES = {

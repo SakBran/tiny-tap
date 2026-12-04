@@ -26,7 +26,7 @@ PICKS = {
     "oven": "oven_s23", "tree": "tree_s11", "papa": "papa_s47", "chef": "chef_s23",
     "dough_ball": "dough_ball_s11", "rolling_pin": "rolling_pin_s11", "ladle": "ladle_s11", "grater": "grater_s11",
     "cutter": "cutter_s11", "bowl": "bowl_s11", "top_pepperoni": "top_pepperoni_s23", "top_corn": "top_corn_s23",
-    "top_basil": "top_basil_s11", "flowers": "flowers_s11", "pizza_icon": "pizza_icon_s11",
+    "top_basil": "top_basil_s11", "top_prawn": "top_prawn_s11", "top_ham": "top_ham_s11", "flowers": "flowers_s11", "pizza_icon": "pizza_icon_s11",
 }
 SCENES = {"bg": "bg_s11", "kitchen": "kitchen_s11"}
 

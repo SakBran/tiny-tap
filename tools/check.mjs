@@ -21,7 +21,7 @@ else {
 const ANIMALS = ['cow', 'dog', 'cat', 'duck', 'sheep', 'pig', 'lion', 'frog'];
 const FRUITS = ['apple', 'banana', 'orange', 'strawberry'];
 const FLAVOURS = ['strawberry', 'chocolate', 'vanilla', 'mint', 'blueberry'];
-const PTOPS = ['tomato', 'mushroom', 'pepperoni', 'pepper', 'olive', 'pineapple', 'corn', 'basil'];   // pictures only, the pizza game is silent
+const PTOPS = ['tomato', 'mushroom', 'pepperoni', 'pepper', 'olive', 'pineapple', 'corn', 'basil', 'prawn', 'ham'];   // pictures only, the pizza game is silent
 const images = new Set(['tree', 'flowers', ...ANIMALS, ...FRUITS, ...FLAVOURS.map(f => `scoop_${f}`), ...PTOPS.map(p => `top_${p}`)]);
 for (const m of html.matchAll(/pic\('([a-z0-9_]+)'\)/g)) images.add(m[1]);
 for (const m of html.matchAll(/assets\/img\/([a-z0-9_]+)\.webp/g)) images.add(m[1]);
